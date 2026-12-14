@@ -45,8 +45,8 @@
 
   /* Header */
   header { background: var(--navy); position: sticky; top: 0; z-index: 10; }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .nav img { height: 44px; display: block; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+  .nav img { height: 60px; display: block; }
   .nav ul.menu { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
   .nav ul.menu .top { color: var(--cream); text-decoration: none; font-size: 15px; font-weight: 500; opacity: .85; }
   
@@ -110,7 +110,7 @@
     .wrap { padding: 0 16px; }
     .steps { grid-template-columns: 1fr; }
     .btn.ghost { margin-left: 0; }
-    .nav img { height: 36px; }
+    .nav img { height: 46px; }
   }
 
   /* Intro: logo in the center, the arrow is drawn, shot, and lands in the header logo */
@@ -121,7 +121,7 @@
     background: var(--navy); transition: opacity .6s ease;
   }
   #splash img {
-    width: min(560px, 80vw); height: auto; display: block;
+    width: min(620px, 82vw); height: auto; display: block;
     opacity: 0; transition: opacity .6s ease;
   }
   .splash-on.show-logo #splash img { opacity: 1; }
@@ -167,8 +167,8 @@
 
   /* Top menu: hover opens a small panel, click jumps to the section */
   .menu > li { position: relative; }
-  .menu .top { display: inline-block; padding: 24px 0; position: relative; }
-  .menu .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .menu .top { display: inline-block; padding: 32px 0; position: relative; }
+  .menu .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 24px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
   .menu > li:hover .top, .menu > li:focus-within .top { color: var(--gold); opacity: 1; }
   .menu > li:hover .top::after, .menu > li:focus-within .top::after { transform: scaleX(1); }
   .dd { position: absolute; top: 100%; left: 50%; width: 290px; padding-top: 4px;
@@ -185,7 +185,7 @@
   .dd a:hover { background: var(--cream); transform: translateX(3px); }
   .dd b { display: block; font-size: 14.5px; font-weight: 600; }
   .dd span { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
-  section, .card, .steps li, .list li, .person { scroll-margin-top: 96px; }
+  section, .card, .steps li, .list li, .person { scroll-margin-top: 110px; }
   .flash { animation: flash 1.6s ease; }
   @keyframes flash { 0%,100% { box-shadow: none; } 25%,60% { box-shadow: 0 0 0 3px var(--gold); } }
 
@@ -481,7 +481,7 @@
   function start() {
     place(arrow, bow.getBoundingClientRect());
     requestAnimationFrame(function () { root.classList.add('show-logo'); });
-    var unit = bow.getBoundingClientRect().width / 906;   // logo pixels per SVG unit
+    var unit = bow.getBoundingClientRect().width / 797;   // logo pixels per SVG unit
     var d = 45 * unit;                                     // how far the arrow is drawn back
     // 1. Draw: pull the arrow back along its line (down-left)
     setTimeout(function () { move(-d, d, 450, 'cubic-bezier(.3,0,.2,1)'); }, 1000);
