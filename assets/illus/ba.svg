@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EFEBE3"/><rect x="120" y="26" width="160" height="176" rx="8" fill="#fff" stroke="#14213D" stroke-width="2"/>
+<rect x="138" y="44" width="80" height="8" rx="4" fill="#14213D"/>
+<text x="138" y="80" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#C9A227">GIVEN</text><rect x="188" y="72" width="74" height="6" rx="3" fill="#D9DEE8"/>
+<text x="138" y="106" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#C9A227">WHEN</text><rect x="188" y="98" width="60" height="6" rx="3" fill="#D9DEE8"/>
+<text x="138" y="132" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#C9A227">THEN</text><rect x="188" y="124" width="70" height="6" rx="3" fill="#D9DEE8"/>
+<path d="M138 150 H262" stroke="#D9DEE8" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="138" y="162" width="100" height="6" rx="3" fill="#D9DEE8"/><rect x="138" y="178" width="70" height="6" rx="3" fill="#D9DEE8"/>
+<path d="M30 52 h66 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-40 l-12 12 v-12 h-14 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#14213D"/>
+<text x="63" y="81" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#C9A227">?</text>
+<path d="M304 120 h66 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-14 v12 l-12 -12 h-40 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#14213D" stroke-width="2"/>
+<path d="M324 141 l7 7 l14 -15" fill="none" stroke="#C9A227" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

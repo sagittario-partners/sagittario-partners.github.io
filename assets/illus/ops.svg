@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#EFEBE3"/><g fill="#D9DEE8" stroke="#14213D" stroke-width="1.5">
+<rect x="40" y="34" width="34" height="22" rx="4"/><rect x="84" y="24" width="34" height="22" rx="4"/><rect x="62" y="64" width="34" height="22" rx="4"/><rect x="108" y="56" width="34" height="22" rx="4"/><rect x="30" y="94" width="34" height="22" rx="4"/></g>
+<path d="M60 128 H180 L140 168 V196 H100 V168 Z" fill="#14213D"/>
+<path d="M120 198 C120 210 160 210 200 200" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/>
+<rect x="210" y="40" width="160" height="150" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/>
+<text x="226" y="70" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#14213D">NOW</text><rect x="268" y="62" width="84" height="7" rx="3.5" fill="#C9A227"/>
+<text x="226" y="104" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#14213D">NEXT</text><rect x="272" y="96" width="70" height="7" rx="3.5" fill="#D9DEE8"/>
+<text x="226" y="138" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#14213D">LATER</text><rect x="282" y="130" width="54" height="7" rx="3.5" fill="#D9DEE8"/>
+<path d="M226 160 H354" stroke="#D9DEE8" stroke-width="2"/><rect x="226" y="170" width="40" height="6" rx="3" fill="#8C97B0"/><rect x="274" y="170" width="28" height="6" rx="3" fill="#C9A227"/></svg>
