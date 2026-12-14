@@ -115,7 +115,7 @@
 
   /* Intro: logo in the center, then it flies up into the header */
   #splash { display: none; }
-  .intro #splash {
+  .splash-on #splash {
     display: flex; position: fixed; inset: 0; z-index: 100;
     align-items: center; justify-content: center;
     background: var(--navy); transition: opacity .5s ease;
@@ -126,13 +126,13 @@
     transform-origin: top left;
     transition: opacity .6s ease, transform .6s ease;
   }
-  .intro.show-logo #splash img { opacity: 1; transform: none; }
-  .intro.fly #splash img { transition: transform .8s cubic-bezier(.65,0,.35,1); }
-  .intro.done #splash { opacity: 0; pointer-events: none; }
-  .intro .nav > a img { opacity: 0; }
-  .intro.done .nav > a img { opacity: 1; }
-  .intro main, .intro .nav ul { opacity: 0; transform: translateY(24px); }
-  .intro.done main, .intro.done .nav ul {
+  .splash-on.show-logo #splash img { opacity: 1; transform: none; }
+  .splash-on.fly #splash img { transition: transform .8s cubic-bezier(.65,0,.35,1); }
+  .splash-on.done #splash { opacity: 0; pointer-events: none; }
+  .splash-on .nav > a img { opacity: 0; }
+  .splash-on.done .nav > a img { opacity: 1; }
+  .splash-on main, .splash-on .nav ul { opacity: 0; transform: translateY(24px); }
+  .splash-on.done main, .splash-on.done .nav ul {
     opacity: 1; transform: none;
     transition: opacity .7s ease .1s, transform .7s ease .1s;
   }
@@ -140,7 +140,7 @@
 <script>
   // Run the intro only with JS on and when the user has not asked for less motion
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('intro');
+    document.documentElement.classList.add('splash-on');
   }
 </script>
 </head>
@@ -287,7 +287,9 @@
 <script>
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('intro')) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  if (!root.classList.contains('splash-on')) return;
   var splashImg = document.querySelector('#splash img');
   var headerImg = document.querySelector('.nav > a img');
   var finished = false;
@@ -296,7 +298,7 @@
     finished = true;
     root.classList.add('done');
     setTimeout(function () {
-      root.classList.remove('intro', 'show-logo', 'fly', 'done');
+      root.classList.remove('splash-on', 'show-logo', 'fly', 'done');
       var s = document.getElementById('splash');
       if (s) s.remove();
     }, 900);
