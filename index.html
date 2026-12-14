@@ -113,29 +113,27 @@
     .nav img { height: 36px; }
   }
 
-  /* Intro: logo in the center, then it flies up into the header */
-  #splash { display: none; }
+  /* Intro: logo in the center, the arrow is drawn, shot, and lands in the header logo */
+  #splash, #arrow-fly { display: none; }
   .splash-on #splash {
     display: flex; position: fixed; inset: 0; z-index: 100;
     align-items: center; justify-content: center;
-    background: var(--navy); transition: opacity .5s ease;
+    background: var(--navy); transition: opacity .6s ease;
   }
   #splash img {
     width: min(560px, 80vw); height: auto; display: block;
-    opacity: 0; transform: scale(.96);
-    transform-origin: top left;
-    transition: opacity .6s ease, transform .6s ease;
+    opacity: 0; transition: opacity .6s ease;
   }
-  .splash-on.show-logo #splash img { opacity: 1; transform: none; }
-  .splash-on.fly #splash img { transition: transform .8s cubic-bezier(.65,0,.35,1); }
-  .splash-on.done #splash { opacity: 0; pointer-events: none; }
-  .splash-on .nav > a img { opacity: 0; }
-  .splash-on.done .nav > a img { opacity: 1; }
-  .splash-on main, .splash-on .nav ul { opacity: 0; transform: translateY(24px); }
-  .splash-on.done main, .splash-on.done .nav ul {
-    opacity: 1; transform: none;
-    transition: opacity .7s ease .1s, transform .7s ease .1s;
+  .splash-on.show-logo #splash img { opacity: 1; }
+  .splash-on.released #splash { opacity: 0; pointer-events: none; transition: opacity .55s ease .2s; }
+  .splash-on.released #splash img { opacity: 0; transition: opacity .2s ease; }
+  .splash-on #arrow-fly {
+    display: block; position: fixed; z-index: 101; pointer-events: none;
+    opacity: 0; transform-origin: 0 0; will-change: transform;
   }
+  .splash-on.show-logo #arrow-fly { opacity: 1; transition: opacity .6s ease; }
+  .nav > a img.landed { animation: thunk .35s ease-out; }
+  @keyframes thunk { 0% { transform: translateX(0); } 30% { transform: translateX(2px); } 60% { transform: translateX(-1px); } 100% { transform: none; } }
 </style>
 <script>
   // Run the intro only with JS on and when the user has not asked for less motion
@@ -146,7 +144,8 @@
 </head>
 <body>
 
-<div id="splash" aria-hidden="true"><img src="assets/logo-horizontal.svg" alt=""></div>
+<div id="splash" aria-hidden="true"><img src="assets/logo-noarrow.svg" alt=""></div>
+<img id="arrow-fly" src="assets/arrow-only.svg" alt="" aria-hidden="true">
 
 <header>
   <nav class="wrap nav" aria-label="Main">
@@ -290,34 +289,63 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
   if (!root.classList.contains('splash-on')) return;
-  var splashImg = document.querySelector('#splash img');
+
+  var bow = document.querySelector('#splash img');
+  var arrow = document.getElementById('arrow-fly');
   var headerImg = document.querySelector('.nav > a img');
+  var FULL = 'assets/logo-horizontal.svg', NOARROW = 'assets/logo-noarrow.svg';
+  headerImg.src = NOARROW;            // header waits for its arrow
   var finished = false;
+
+  function place(el, r) {             // put the arrow layer exactly over a logo box
+    el.style.left = r.left + 'px'; el.style.top = r.top + 'px';
+    el.style.width = r.width + 'px'; el.style.height = 'auto';
+  }
+  function move(x, y, ms, ease) {
+    arrow.style.transition = ms ? 'transform ' + ms + 'ms ' + ease + ', opacity .6s ease' : 'none';
+    arrow.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
   function finish() {
     if (finished) return;
     finished = true;
-    root.classList.add('done');
+    headerImg.src = FULL;
+    headerImg.classList.add('landed');
+    root.classList.add('released');
     setTimeout(function () {
-      root.classList.remove('splash-on', 'show-logo', 'fly', 'done');
-      var s = document.getElementById('splash');
-      if (s) s.remove();
+      root.classList.remove('splash-on', 'show-logo', 'released');
+      ['splash', 'arrow-fly'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     }, 900);
   }
-  function fly() {
-    var from = splashImg.getBoundingClientRect();
-    var to = headerImg.getBoundingClientRect();
-    var scale = to.width / from.width;
-    root.classList.add('fly');
-    splashImg.style.transform =
-      'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + scale + ')';
-    setTimeout(finish, 850);
-  }
   function start() {
+    place(arrow, bow.getBoundingClientRect());
     requestAnimationFrame(function () { root.classList.add('show-logo'); });
-    setTimeout(fly, 1100);
+    var unit = bow.getBoundingClientRect().width / 906;   // logo pixels per SVG unit
+    var d = 45 * unit;                                     // how far the arrow is drawn back
+    // 1. Draw: pull the arrow back along its line (down-left)
+    setTimeout(function () { move(-d, d, 450, 'cubic-bezier(.3,0,.2,1)'); }, 1000);
+    // 2. Release: shoot it up-right, off the screen, and open the page
+    setTimeout(function () {
+      move(window.innerWidth, -window.innerWidth, 500, 'cubic-bezier(.55,0,.9,.4)');
+      root.classList.add('released');
+    }, 1600);
+    // 3. Land: the arrow comes in from below-left and hits the header logo
+    setTimeout(function () {
+      var to = headerImg.getBoundingClientRect();
+      place(arrow, to);
+      var far = Math.max(window.innerWidth, window.innerHeight) * 0.6;
+      move(-far, far, 0);
+      void arrow.offsetWidth;                            // apply the start point first
+      move(0, 0, 550, 'cubic-bezier(.15,.75,.3,1)');
+      setTimeout(function () {
+        headerImg.src = FULL;
+        headerImg.classList.add('landed');
+        arrow.style.opacity = '0';
+        finish();
+      }, 560);
+    }, 2150);
   }
-  if (splashImg.complete) start(); else splashImg.addEventListener('load', start);
-  setTimeout(finish, 4000); // safety: never keep the page hidden
+  if (bow.complete) start(); else bow.addEventListener('load', start);
+  setTimeout(finish, 5000);           // safety: never keep the page hidden
 })();
 </script>
 </body>
