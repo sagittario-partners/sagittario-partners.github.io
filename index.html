@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagittario Partners | QA, Business Analysis and Product Ops</title>
+<meta name="description" content="Sagittario Partners helps product teams ship with fewer bugs: QA, business analysis and product ops, on a B2B contract, from Yerevan.">
+<meta property="og:title" content="Sagittario Partners">
+<meta property="og:description" content="QA, business analysis and product ops for product teams. On target, every release.">
+<meta property="og:image" content="https://sagittariopartners.com/assets/og-image.png">
+<meta property="og:url" content="https://sagittariopartners.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #14213D;
+    --navy-2: #1C2C50;
+    --gold: #C9A227;
+    --cream: #F6F3EE;
+    --ink: #14213D;
+    --muted: #4A5470;
+    --line: #E2DCD0;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0 0 16px; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 16px; }
+
+  /* Header */
+  header { background: var(--navy); position: sticky; top: 0; z-index: 10; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav img { height: 44px; display: block; }
+  .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  .nav ul a { color: var(--cream); text-decoration: none; font-size: 15px; font-weight: 500; opacity: .85; }
+  .nav ul a:hover { opacity: 1; color: var(--gold); }
+
+  /* Hero */
+  .hero { background: var(--navy); color: var(--cream); padding: 88px 0 104px; }
+  .eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin-bottom: 18px; }
+  .hero p.lead { font-size: 1.2rem; max-width: 640px; opacity: .9; }
+  .btn {
+    display: inline-block; margin-top: 16px; padding: 14px 26px; border-radius: 6px;
+    background: var(--gold); color: var(--navy); font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--cream); border: 1px solid rgba(246,243,238,.4); margin-left: 10px; }
+
+  section { padding: 88px 0; }
+  .intro { max-width: 680px; color: var(--muted); margin-bottom: 44px; }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 30px; }
+  .card .bar { width: 36px; height: 3px; background: var(--gold); margin-bottom: 18px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .card li { margin-bottom: 6px; }
+
+  /* Method */
+  .method { background: var(--navy); color: var(--cream); }
+  .method .intro { color: rgba(246,243,238,.8); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { border-top: 2px solid var(--gold); padding-top: 16px; counter-increment: s; }
+  .steps li::before { content: counter(s, decimal-leading-zero); color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .08em; }
+  .steps h3 { margin: 6px 0 8px; font-size: 1.2rem; }
+  .steps p { font-size: 15px; color: rgba(246,243,238,.78); margin: 0; }
+
+  /* How we work */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .list strong { display: block; }
+  .list span { color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact { background: #fff; border-top: 1px solid var(--line); }
+  .contact .box { text-align: center; max-width: 640px; margin: 0 auto; }
+  .contact .btn.ghost { color: var(--navy); border-color: var(--navy); }
+
+  footer { background: var(--navy); color: rgba(246,243,238,.7); font-size: 14px; padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--cream); }
+
+  @media (max-width: 860px) {
+    .cards, .two { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .nav ul { display: none; }
+    section { padding: 64px 0; }
+    .hero { padding: 64px 0 76px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .btn.ghost { margin-left: 0; }
+    .nav img { height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top"><img src="assets/logo-horizontal.svg" alt="Sagittario Partners"></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#how">How we work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">On target, every release</div>
+      <h1>Clear requirements before the build.<br>Tested releases after it.</h1>
+      <p class="lead">Sagittario Partners does QA, business analysis and product ops for product teams in the US and Europe. We help you ship with fewer bugs and fewer "what did we mean here?" threads.</p>
+      <a class="btn" href="mailto:arine@sagittariopartners.com?subject=Hello%20Sagittario%20Partners">Book an intro call</a>
+      <a class="btn ghost" href="#method">See how we work</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="intro">Three services that work on their own or together. You keep the decisions. We bring the facts, the specs and the tests.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="bar"></div>
+          <h3>Quality Assurance</h3>
+          <ul>
+            <li>Test plans built from your acceptance criteria</li>
+            <li>Manual and automated testing (Playwright, API tests)</li>
+            <li>Clear bug reports: steps, expected, actual</li>
+            <li>Release checks: we know what ships before it ships</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="bar"></div>
+          <h3>Business Analysis</h3>
+          <ul>
+            <li>Turn ideas into clear, testable requirements</li>
+            <li>Given / When / Then rules, with the "what if it goes wrong" cases</li>
+            <li>Questions answered before the build, not after</li>
+            <li>Docs that match the product</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="bar"></div>
+          <h3>Product Ops</h3>
+          <ul>
+            <li>Intake and triage of requests and bugs</li>
+            <li>Roadmap support: now, next, later</li>
+            <li>Release planning and dependency tracking</li>
+            <li>Metrics your team can act on</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="method">
+    <div class="wrap">
+      <h2>The Sagittarius Method</h2>
+      <p class="intro">Every project follows the same 8 steps. Most teams jump from the goal straight to testing. That's where the bugs come from.</p>
+      <ol class="steps">
+        <li><h3>Goal</h3><p>One or two sentences: what problem, for whom, and how we'll know it worked.</p></li>
+        <li><h3>Define</h3><p>Write down what's needed, so everyone understands it the same way.</p></li>
+        <li><h3>Agree</h3><p>The team signs off before anything gets built.</p></li>
+        <li><h3>Plan</h3><p>Now, next, later. You set priorities, we prepare the facts.</p></li>
+        <li><h3>Specify</h3><p>Given / When / Then rules for the "now" items, including the negative cases.</p></li>
+        <li><h3>Test</h3><p>Every rule gets checked before release.</p></li>
+        <li><h3>Ship</h3><p>We know exactly what goes out, and nothing untested goes with it.</p></li>
+        <li><h3>Learn</h3><p>Every miss becomes a rule, so it doesn't happen twice.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap two">
+      <div>
+        <h2>How we work</h2>
+        <p class="intro">AI makes us fast. A human check on every step that matters makes us safe.</p>
+      </div>
+      <ul class="list">
+        <li><strong>AI agents with a human gate</strong><span>Agents draft test plans and sort test failures. Nothing gets published, approved or released without a person saying yes.</span></li>
+        <li><strong>Your time zone, covered</strong><span>We work from Yerevan (UTC+4). Europe shares most of our day. For US teams, the build gets tested while you sleep.</span></li>
+        <li><strong>B2B contract, no hiring</strong><span>Start small with one project or a monthly plan. No recruiting, no long notice periods.</span></li>
+        <li><strong>Your data stays yours</strong><span>Each client's work stays separate. We never share one client's material with another.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap box">
+      <h2>Let's talk</h2>
+      <p class="intro" style="margin: 0 auto 24px;">Tell us what you're building and where it hurts. A 30-minute call is enough to see if we're a fit.</p>
+      <a class="btn" href="mailto:arine@sagittariopartners.com?subject=Hello%20Sagittario%20Partners">arine@sagittariopartners.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/company/sagittario-partners" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sagittario Partners · Yerevan, Armenia</span>
+    <a href="mailto:arine@sagittariopartners.com">arine@sagittariopartners.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
