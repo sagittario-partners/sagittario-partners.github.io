@@ -112,9 +112,41 @@
     .btn.ghost { margin-left: 0; }
     .nav img { height: 36px; }
   }
+
+  /* Intro: logo in the center, then it flies up into the header */
+  #splash { display: none; }
+  .intro #splash {
+    display: flex; position: fixed; inset: 0; z-index: 100;
+    align-items: center; justify-content: center;
+    background: var(--navy); transition: opacity .5s ease;
+  }
+  #splash img {
+    width: min(560px, 80vw); height: auto; display: block;
+    opacity: 0; transform: scale(.96);
+    transform-origin: top left;
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .intro.show-logo #splash img { opacity: 1; transform: none; }
+  .intro.fly #splash img { transition: transform .8s cubic-bezier(.65,0,.35,1); }
+  .intro.done #splash { opacity: 0; pointer-events: none; }
+  .intro .nav > a img { opacity: 0; }
+  .intro.done .nav > a img { opacity: 1; }
+  .intro main, .intro .nav ul { opacity: 0; transform: translateY(24px); }
+  .intro.done main, .intro.done .nav ul {
+    opacity: 1; transform: none;
+    transition: opacity .7s ease .1s, transform .7s ease .1s;
+  }
 </style>
+<script>
+  // Run the intro only with JS on and when the user has not asked for less motion
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('intro');
+  }
+</script>
 </head>
 <body>
+
+<div id="splash" aria-hidden="true"><img src="assets/logo-horizontal.svg" alt=""></div>
 
 <header>
   <nav class="wrap nav" aria-label="Main">
@@ -252,5 +284,39 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('intro')) return;
+  var splashImg = document.querySelector('#splash img');
+  var headerImg = document.querySelector('.nav > a img');
+  var finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    root.classList.add('done');
+    setTimeout(function () {
+      root.classList.remove('intro', 'show-logo', 'fly', 'done');
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    }, 900);
+  }
+  function fly() {
+    var from = splashImg.getBoundingClientRect();
+    var to = headerImg.getBoundingClientRect();
+    var scale = to.width / from.width;
+    root.classList.add('fly');
+    splashImg.style.transform =
+      'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + scale + ')';
+    setTimeout(finish, 850);
+  }
+  function start() {
+    requestAnimationFrame(function () { root.classList.add('show-logo'); });
+    setTimeout(fly, 1100);
+  }
+  if (splashImg.complete) start(); else splashImg.addEventListener('load', start);
+  setTimeout(finish, 4000); // safety: never keep the page hidden
+})();
+</script>
 </body>
 </html>
